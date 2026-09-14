@@ -10,13 +10,11 @@ https://www.python.org/downloads/
 pip install --upgrade openai
 ```
 - If use online model provider, need valid API-Key
-```
-https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentProvider.md
-```
+[AI Agent Provider](https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentProvider.md)   
+
 - if use local model, this is how to setup
-```
-https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentLocal.md
-```
+[AI Agent Local](https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentLocal.md)   
+
 - if use dotenv
 ```
 pip install python-dotenv
@@ -36,6 +34,4 @@ GEMINI_API_KEY=your_api_key
 Then execute the python script
 
 # Tutorial
-```
-https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentDomain.md
-```
+[AI Agent Domain](https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentDomain.md)  
