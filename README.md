@@ -1,3 +1,5 @@
+![Windows](https://img.shields.io/badge/Windows-passing-brightgreen)  
+
 # Prerequisite
 - Install Python
 ```
