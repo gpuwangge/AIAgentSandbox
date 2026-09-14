@@ -1,48 +1,31 @@
 import os
-import json
-import urllib.request
+from dotenv import load_dotenv
+from openai import OpenAI
 
-# 1. 尝试从本地 .env 文件读取 API Key
-if os.path.exists("../../.env"):
-    with open("../../.env", "r", encoding="utf-8") as f:
-        for line in f:
-            if line.startswith("GEMINI_API_KEY="):
-                os.environ["GEMINI_API_KEY"] = line.strip().split("=", 1)[1].strip('"\'')
-
-# 2. 填入你的 Gemini API Key
+# 1. 加载环境变量（自动读取 ../../.env）
+load_dotenv("../../.env")
 API_KEY = os.environ.get("GEMINI_API_KEY")
-#print(API_KEY)
-url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key={API_KEY}"
 
-# 3. 构造请求数据
-payload = {
-    "contents": [{"parts": [{"text": "Say ‘Hello World’ to me in one sentence, introduce yourself, and tell me your model name and version number."}]}]
-}
-data = json.dumps(payload).encode("utf-8")
+# 2. 初始化适配 Google OpenAI 兼容接口的客户端
+client = OpenAI(
+    api_key=API_KEY,
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+)
 
-# 4. 使用 Python 自带的 urllib 发送请求
-req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
-
-# with urllib.request.urlopen(req) as response:
-#     result = json.loads(response.read().decode("utf-8"))
-#     print(result["candidates"][0]["content"]["parts"][0]["text"])
-
-#带错误捕获的发送逻辑
 try:
-    with urllib.request.urlopen(req) as response:
-        result = json.loads(response.read().decode("utf-8"))
-        content = result["candidates"][0]["content"]["parts"][0]["text"]
-        print("Model Reply:")
-        print(content)
+    response = client.chat.completions.create(
+        model="gemini-3.6-flash",  # Gemini API 的标准 OpenAI 兼容模型标识
+        messages=[
+            {
+                "role": "user",
+                "content": "Say 'Hello World' to me in one sentence, introduce yourself, and tell me your model name and version number."
+            }
+        ]
+    )
 
-except urllib.error.HTTPError as e:
-    # Wrong API key, model name, or other issues
-    error_body = e.read().decode("utf-8")
-    print(f"\n❌ HTTP Error Code: {e.code}")
-    print(f"Error Details: {error_body}")
+    content = response.choices[0].message.content
+    print("Model Reply:")
+    print(content)
 
-except urllib.error.URLError as e:
-    print(f"\n❌ Can not connect to Google nodes: {e.reason}")
-
-
-
+except Exception as e:
+    print(f"❌ Request failed: {e}")
