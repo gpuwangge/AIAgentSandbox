@@ -10,10 +10,10 @@ https://www.python.org/downloads/
 pip install --upgrade openai
 ```
 - If use online model provider, need valid API-Key  
-[AI Agent Provider](https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentProvider.md)   
+[AI Agent Provider](https://github.com/gpuwangge/Wiki/blob/main/documents/AI/AIAgentProvider.md)   
 
 - if use local model, this is how to setup  
-[AI Agent Local](https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentLocal.md)   
+[AI Agent Local](https://github.com/gpuwangge/Wiki/blob/main/documents/AI/AIAgentLocal.md)   
 
 - if use dotenv
 ```
