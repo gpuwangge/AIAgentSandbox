@@ -34,4 +34,5 @@ GEMINI_API_KEY=your_api_key
 Then execute the python script
 
 # Tutorial
-[AI Agent Domain](https://github.com/gpuwangge/Wiki/blob/main/documents/AIAgentDomain.md)  
+[AI Agent Domain](https://github.com/gpuwangge/Wiki/blob/main/documents/AI/AIAgentDomain.md)  
+
