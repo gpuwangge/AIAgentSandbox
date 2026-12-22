@@ -1,6 +1,6 @@
 ![Windows](https://img.shields.io/badge/Windows-passing-brightgreen)  
 
-Personal sandbox for learning and experimenting with local LLM workflows (Python/REST APIs). Developed prior to employment.    
+Personal sandbox for learning and experimenting with local LLM workflows (Python/REST APIs).   
 
 # Prerequisite
 - Install Python
